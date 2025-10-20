@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calvien James Sumangue | Portfolio</title>
+<link rel="stylesheet" href="./Style.css">
+
+</head>
+
+
+<!-- 💬 Speech Bubble -->
+<div id="mascot-bubble" class="mascot-bubble">Hello! 💕</div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <style>
+    /* Custom Cursor Styles */
+    .cursor-dot,
+    .cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 9999;
+    }
+
+    .cursor-dot {
+      width: 8px;
+      height: 8px;
+      background: #00eaff;
+      box-shadow: 0 0 8px #00eaff;
+      transition: transform 0.15s ease;
+    }
+
+    .cursor-ring {
+      width: 35px;
+      height: 35px;
+      border: 2px solid #00eaff;
+      opacity: 0.5;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    body.light-mode .cursor-dot {
+      background: #0088cc;
+      box-shadow: 0 0 8px #0088cc;
+    }
+    body.light-mode .cursor-ring {
+      border-color: #0088cc;
+    }
+  </style>
+
+  <script>
+  // Cursor Follow Script
+  const dot = document.getElementById("cursorDot");
+  const ring = document.getElementById("cursorRing");
+  let mouseX = 0, mouseY = 0;
+  let dotX = 0, dotY = 0;
+  let ringX = 0, ringY = 0;
+  const dotSpeed = 0.3;
+  const ringSpeed = 0.15;
+
+  // Mouse movement
+  document.addEventListener("mousemove", (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+  });
+
+  // Touch movement for mobile
+  document.addEventListener("touchmove", (e) => {
+    if(e.touches.length > 0){
+      mouseX = e.touches[0].clientX;
+      mouseY = e.touches[0].clientY;
+    }
+  }, {passive: true});
+
+  function animateCursor() {
+    dotX += (mouseX - dotX) * dotSpeed;
+    dotY += (mouseY - dotY) * dotSpeed;
+    ringX += (mouseX - ringX) * ringSpeed;
+    ringY += (mouseY - ringY) * ringSpeed;
+    dot.style.transform = `translate(${dotX}px, ${dotY}px) translate(-50%, -50%)`;
+    ring.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+
+  // Click / touch effect
+  function scaleRing() {
+    ring.style.transform += " scale(0.8)";
+  }
+  function resetRing() {
+    ring.style.transform = ring.style.transform.replace(" scale(0.8)", "");
+  }
+
+  document.addEventListener("mousedown", scaleRing);
+  document.addEventListener("mouseup", resetRing);
+  document.addEventListener("touchstart", scaleRing);
+  document.addEventListener("touchend", resetRing);
+</script>
+
+<body>
+
+<!-- =================== IT-THEMED HEXAGON LOADING SCREEN =================== -->
+<div id="loader">
+  <video autoplay muted loop id="bgVideo">
+    <source src="it-bg.mp4" type="video/mp4" />
+  </video>
+
+  <div class="overlay"></div>
+
+  <div class="loader-content">
+    <h1 class="loader-title">Welcome to <span>Calvien James Portfolio</span></h1>
+
+    <!-- 🐱 Pixel Cat -->
+    <img src="cat.png" alt="Pixel Cat" class="pixel-cat" />
+
+    <div class="bar-wrap">
+      <div class="bar" id="bar"></div>
+    </div>
+
+    <div class="percent-text" id="percentText">0%</div>
+  </div>
+</div>
+
+<style>
+/* ====== LOADER CONTAINER ====== */
+#loader {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background: #02091d;
+  overflow: hidden;
+  z-index: 999999;
+  transition: opacity 1s ease, visibility 1s ease;
+}
+#loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* ====== BACKGROUND VIDEO ====== */
+#bgVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.25;
+  z-index: 0;
+}
+
+/* ====== OVERLAY HEX PATTERN ====== */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(circle at 1px 1px, rgba(0, 136, 255, 0.12) 1px, transparent 1px),
+    radial-gradient(circle at 1px 1px, rgba(0, 136, 255, 0.05) 1px, transparent 1px);
+  background-size: 60px 104px;
+  background-position: 0 0, 30px 52px;
+  animation: moveHex 15s linear infinite;
+  opacity: 0.4;
+  z-index: 1;
+}
+@keyframes moveHex {
+  from { transform: translateY(0); }
+  to { transform: translateY(60px); }
+}
+
+/* ====== LOADER CONTENT ====== */
+.loader-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: #eaf3ff;
+  font-family: "Poppins", sans-serif;
+}
+.loader-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 25px;
+  letter-spacing: 1.5px;
+  text-shadow: 0 0 25px rgba(100, 180, 255, 0.4);
+  animation: fadeInTitle 2s ease forwards;
+}
+.loader-title span {
+  color: #4c9fff;
+  text-shadow: 0 0 25px rgba(0, 132, 255, 0.7);
+}
+@keyframes fadeInTitle {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ====== 🐱 PIXEL CAT ====== */
+.pixel-cat {
+  width: 120px;
+  margin-bottom: 10px;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 8px rgba(0, 136, 255, 0.5));
+  animation: float 2s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* ====== BAR ====== */
+.bar-wrap {
+  position: relative;
+  width: 500px;
+  height: 18px;
+  background: rgba(10, 30, 70, 0.85);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 15px rgba(0, 100, 255, 0.3);
+  margin: 10px auto;
+}
+.bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #0033ff, #00aaff);
+  box-shadow: 0 0 20px rgba(0, 140, 255, 0.6);
+  border-radius: 10px;
+  transition: width 0.15s linear;
+}
+.percent-text {
+  margin-top: 15px;
+  font-size: 1rem;
+  color: #a5c9ff;
+  text-shadow: 0 0 10px rgba(0, 136, 255, 0.4);
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 560px) {
+  .bar-wrap { width: 90%; }
+  .loader-title { font-size: 1.5rem; }
+  .pixel-cat { width: 90px; }
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const loader = document.getElementById("loader");
+  const bar = document.getElementById("bar");
+  const text = document.getElementById("percentText");
+
+  let progress = 0;
+  const duration = 11000; // 11 seconds
+  const steps = 500;
+  const stepTime = duration / steps;
+
+  const interval = setInterval(() => {
+    if (progress < steps) {
+      progress++;
+      const percent = Math.round((progress / steps) * 100);
+      bar.style.width = percent + "%";
+      text.textContent = percent + "%";
+    } else {
+      clearInterval(interval);
+      setTimeout(() => loader.classList.add("hidden"), 1000);
+    }
+  }, stepTime);
+});
+</script>
+
+
+<!-- Floating Mascot -->
+
+<div class="floating-mascot" id="floatingMascot">
+  <div class="mascot-body">
+    <div class="mascot-eye left"></div>
+    <div class="mascot-eye right"></div>
+    <div class="mascot-mouth"></div>
+  </div>
+</div>
+<div id="mascot-bubble" class="mascot-bubble"></div>
+
+<!-- Respawn/Charging Station -->
+<div id="mascot-home" class="mascot-home"></div>
+
+
+
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="logo.jfif" alt="Logo" />
+      <h1>CalvienJames</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#resume">Resume</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#activities">Activities</a></li>
+        <li><a href="#contact">Contact</a></li>
+
+      </ul>
+    </nav>
+    <button id="theme-toggle">🌙</button>
+ <button class="menu-toggle" id="menu-toggle">☰</button>
+
+
+  </header>
+
+<!-- Home -->
+<section id="home" class="section fade-in home">
+  <div class="content">
+    <div class="text">
+ <h2>Hello I'm <span id="devName">Calvien James Sumangue</span></h2>
+
+
+      <p class="tagline">
+An IT student and web developer who loves bringing creative ideas to life through code and design.
+Beyond development, I spend my time playing Mobile Legends and Bloodstrike, creating smooth video edits on Alight Motion, experimenting with Arduino projects, and vibing to some chill music while working on new concepts.      </p>
+
+      <div class="hobbies">
+        <h3>💻 My Hobbies & Interests</h3>
+        
+        <div class="hobby-list">
+          <div class="hobby-item">
+            <img src="editing.jpg" alt="Coding">
+            <p>Editing video like AE, Alight Motion and Capcut </p>
+          </div>
+          <div class="hobby-item">
+            <img src="ml.jpg" alt="Gaming">
+                        <img src="bs.jpg" alt="Gaming">
+            <p>Playing ML and Bloodstrike</p>
+          </div>
+          <div class="hobby-item">
+            <img src="arduino.jpg" alt="Design">
+            <p>Making some arduino porject such as smart parking lot system with UI</p>
+          </div>
+          <div class="hobby-item">
+            <img src="spot.jpg" alt="Music">
+            <p>Listening to my Spotify playlist</p>
+          </div>
+          <section id="hobbies">
+ 
+
+        </div>
+      </div>
+
+      <a href="#projects" class="glow-btn">View My Projects</a>
+    </div>
+
+    <div id="lanyard">
+  <div class="string"></div>
+  <div class="pendulum">
+    <img src="hero.png" alt="Calvien James" />
+    <div class="glow-orb"></div>
+  </div>
+</div>
+
+</section>
+
+</section>
+
+  </section>
+
+<!-- Resume -->
+<section id="resume" class="section fade-in resume">
+  <h2>Resume</h2>
+  <div class="resume-container">
+    <div class="resume-card">
+      <div class="resume-image">
+        <a href="CalvienJamesResume.pdf" target="_blank">
+          <img src="resume-pic.jfif" alt="Profile Picture" class="clickable-resume" />
+        </a>
+      </div>
+      <div class="resume-info">
+        <p><strong>Email:</strong> calvienjames8@example.com</p>
+        <p><strong>Skills:</strong> Java, HTML, CSS, JavaScript, MySQL</p>
+        <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/calvin-james-sumangue-560856324/" target="_blank">linkedin.com/in/Calvien James Sumangue</a></p>
+        <p><strong>GitHub:</strong> <a href="https://github.com/vien-fullstack" target="_blank">github.com/vien_fullstack</a></p>
+        <a href="CalvienJamesResume.pdf" target="_blank" class="resume-btn">📄 View Resume</a>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- education -->
+<section id="education" class="section fade-in education">
+  <h2>Education</h2>
+  <div class="education-grid">
+
+    <!-- College -->
+    <div class="edu-box">
+      <div class="edu-img-container">
+        <img src="download.png" alt="College Photo">
+      </div>
+      <div class="edu-text">
+        <h3>DIT - DSSC</h3>
+        <p>2022 - Present</p>
+        <p>Major in Web Development</p>
+      </div>
+    </div>
+
+    <!-- Senior High School -->
+    <div class="edu-box">
+      <div class="edu-img-container">
+        <img src="download.jpg" alt="Senior High Photo">
+      </div>
+      <div class="edu-text">
+        <h3>Senior High - Sulop National High School</h3>
+        <p>2020 - 2022</p>
+        <p>ICT Strand</p>
+      </div>
+    </div>
+
+    <!-- Junior High School -->
+    <div class="edu-box">
+      <div class="edu-img-container">
+        <img src="holy.jpg" alt="Junior High Photo">
+      </div>
+      <div class="edu-text">
+        <h3>Junior High - Holy Cross Of Sulop</h3>
+        <p>2016 - 2020</p>
+        <p>Completed Junior High Education</p>
+      </div>
+    </div>
+
+    <!-- Elementary -->
+    <div class="edu-box">
+      <div class="edu-img-container">
+        <img src="taas.jpg" alt="Elementary Photo">
+      </div>
+      <div class="edu-text">
+        <h3>Talas Elementary School</h3>
+        <p>2010 - 2016</p>
+        <p>Completed Elementary Education</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+  </div>
+</section>
+
+  </section>
+
+<!-- Experience -->
+<section id="experience" class="section fade-in experience">
+  <h2>Experience</h2>
+  
+  <div class="experience-grid">
+    
+    <!-- Experience 1 -->
+    <div class="experience-card">
+      <img src="ojt Summer editon.jpg" alt="OJT Experience in Admission Office">
+      <h3>OJT Experience in Admission Office</h3>
+      <p>
+        I encoded student data such as freshmen, irregular, and transfer students.
+        I also helped track their enrollment status to ensure accurate school records.
+      </p>
+    </div>
+
+    <!-- Experience 2 -->
+    <div class="experience-card">
+      <img src="wow.jpg" alt="Programming Projects">
+      <h3>Programming Projects</h3>
+      <p>
+        Built Java and web-based systems like a Library Management System and Milk Tea Ordering App 
+        using Java Swing and MySQL, improving both front-end and database skills.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+</section>
+
+</section>
+
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="section fade-in projects">
+    <h2>Projects</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="FoodOrderSystem.png" alt="Library Management System">
+        <div class="info">
+          <h3>Food Management System</h3>
+          <p>Built with Java & MySQL for managing Menu and users to order.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="MilkteaSystem.png" alt="Milk Tea Ordering System">
+        <div class="info">
+          <h3>Milk Tea Ordering System</h3>
+          <p>A Swing-based GUI app with database integration for ordering and billing.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="SchooLinventorySystem.png" alt="Hotel Reservation System">
+        <div class="info">
+          <h3>School Supplies Reservation System</h3>
+          <p>Manages school supplies and auto-calculates item per borrow </p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="MyFirstBiniSystem.png" alt="QR Scanner">
+        <div class="info">
+          <h3>My First Ever Html,Css and Js</h3>
+          <p>A project that make me pursue my knowledge to web Development</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Activities -->
+<section id="activities" class="section fade-in activities">
+  <h2>Laboratory Activities</h2>
+  <div class="activity-grid">
+
+    <div class="activity">
+      <img src="Act1Code.jfif" alt="Code 1" class="activity-img">
+      <img src="act1Res.jfif" alt="Result 1" class="activity-img">
+      <p>Activity 1 - Introducing myself, what I do, and my goal</p>
+    </div>
+
+    <div class="activity">
+      <img src="Act2Code.jfif" alt="Code 2" class="activity-img">
+      <img src="act2Res.jfif" alt="Result 2" class="activity-img">
+      <p>Activity 2 - Tap button to show my goal</p>
+    </div>
+
+    <div class="activity">
+      <img src="Act3Code.jfif" alt="Code 3" class="activity-img">
+      <img src="Act3Res.jfif" alt="Result 3" class="activity-img">
+      <p>Activity 3 - Same as activity 2 but without button</p>
+    </div>
+
+    <div class="activity">
+      <img src="Act 4 code.png" alt="Code 4" class="activity-img">
+      <img src="act4 result.png" alt="Result 4" class="activity-img">
+      <p>Activity 4 - Tap button to change background & hover color</p>
+    </div>
+
+    <div class="activity">
+      <img src="Act5Code.png" alt="Code 5" class="activity-img">
+      <img src="Act5Res.png" alt="Result 5" class="activity-img">
+      <p>Activity 5 - Theme toggle (dark mode)</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- Popup / Lightbox -->
+<div id="image-popup" class="popup" aria-hidden="true" role="dialog" aria-label="Image preview">
+  <button class="close" aria-label="Close popup">&times;</button>
+  <img class="popup-content" id="popup-img" alt="Enlarged activity image">
+</div>
+
+  </section>
+ 
+<form action="contact.php" method="POST">
+  <input type="text" name="name" placeholder="Your Name" required>
+  <input type="email" name="email" placeholder="Your Email" required>
+  <textarea name="message" placeholder="Your Message" required></textarea>
+  <button type="submit">Send</button>
+</form>
+
+</form>
+</section>
+
+  <footer>
+   
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
